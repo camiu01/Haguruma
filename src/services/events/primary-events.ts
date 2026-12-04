@@ -7,7 +7,7 @@
  */
 import { state } from '../../core/state/app-state';
 import { effectiveCircumferenceM, parseTire } from '../../core/math/tire-math';
-import { autoFitMaxSpeed } from '../../core/math/speed-math';
+import { autoFitMaxSpeed, finalDriveForSpeed } from '../../core/math/speed-math';
 import type { ElementRefs } from '../dom/element-refs';
 import { renderGraph } from '../graph/graph-renderer';
 
@@ -48,6 +48,17 @@ export const bindPrimaryEvents = (refs: ElementRefs, render: () => void): void =
 		state.maxGraphSpeed = autoFitMaxSpeed(state.gears, state.primaryFd, circM, state.primaryRedline, state.unit);
 		state.graphWindow = null;
 		refs.graphMaxSpeed.value = String(state.maxGraphSpeed);
+		render();
+	});
+	document.getElementById('btn-fd-for-speed')?.addEventListener('click', () => {
+		const circM = effectiveCircumferenceM(parseTire(state.primaryTire), state.rollingFactor);
+		const target = parseFloat((document.getElementById('target-top-speed') as HTMLInputElement).value);
+		const fd = Math.round(finalDriveForSpeed(target, state.gears, circM, state.primaryRedline, state.unit) * 100) / 100;
+		if (!(fd > 1)) {
+			return;
+		}
+		state.primaryFd = fd;
+		refs.primaryFd.value = String(fd);
 		render();
 	});
 };

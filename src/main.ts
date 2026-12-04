@@ -13,6 +13,9 @@ import { refreshPresetOptions } from './services/events/preset-events';
 import { syncComparisonInputs, applyComparisonVisibility } from './services/events/comparison-events';
 import { restoreFromUrl } from './services/events/share-events';
 import { bindHistoryEvents } from './services/events/history-events';
+import { bindTableCopy } from './services/events/table-copy-events';
+import { bindSwapSetups } from './services/events/swap-events';
+import { bindShortcutsDialog, injectShortcutsDialog } from './components/shortcuts-dialog';
 import { renderCustomList } from './components/custom-car';
 import { initTheme } from './core/theme/theme';
 import { initPowerUnit, initUnit, formatPowerInput } from './core/units/unit-utils';
@@ -46,6 +49,7 @@ import { injectPrimaryActiveDiffControls } from './components/active-diff-contro
  */
 const bootstrap = (): void => {
 	injectAppShell(requireMount('app-shell'));
+	injectShortcutsDialog();
 	initLang();
 	injectMetricFields();
 	injectSetupGuideShell(requireMount('setup-guide-mount'));
@@ -102,6 +106,9 @@ const bootstrap = (): void => {
 	renderCruise(refs);
 	renderAll(refs);
 	bindHistoryEvents(refs, render);
+	bindTableCopy();
+	bindSwapSetups(refs, render);
+	bindShortcutsDialog();
 };
 
 /**

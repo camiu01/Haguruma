@@ -184,3 +184,26 @@ export const autoFitMaxSpeed = (
 	const fitted = Math.ceil((top * (1 + Math.max(0, margin))) / 10) * 10;
 	return Math.min(500, Math.max(100, fitted));
 };
+
+/**
+ * @brief Final drive that puts the tallest gear's limiter speed on a target.
+ * @param speed Target top speed in display units.
+ * @param gears Gear ratios.
+ * @param tireCircumferenceMeters Rolling circumference in metres.
+ * @param redline Rev limiter in RPM.
+ * @param unit Display unit of the target.
+ * @return Final drive ratio, 0 when inputs are invalid.
+ */
+export const finalDriveForSpeed = (
+	speed: number,
+	gears: number[],
+	tireCircumferenceMeters: number,
+	redline: number,
+	unit: SpeedUnit = 'kmh',
+): number => {
+	const target = fromDisplaySpeed(speed, unit);
+	if (gears.length === 0 || !(target > 0)) {
+		return 0;
+	}
+	return speedKmh(redline, Math.min(...gears), 1, tireCircumferenceMeters) / target;
+};

@@ -193,3 +193,31 @@
 		overflow-y: auto;
 	}
 }
+
+/* Keyboard shortcuts dialog */
+.shortcuts-dialog {
+	width: min(26rem, 92vw);
+	padding: 16px;
+	border: 1px solid var(--border-surface-border);
+	border-radius: 10px;
+	background: var(--bg-surface-input);
+	color: inherit;
+}
+.shortcuts-dialog::backdrop {
+	background: rgb(0 0 0 / 0.6);
+}
+.shortcuts-row {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 6px 0;
+	border-bottom: 1px solid var(--border-surface-border);
+	font-size: var(--fs-label);
+}
+.shortcuts-row kbd {
+	font-family: var(--font-mono);
+	white-space: nowrap;
+}
+.shortcuts-dialog .btn {
+	margin-top: 12px;
+}
