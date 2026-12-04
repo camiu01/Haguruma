@@ -13,6 +13,8 @@ For work that is still open, see [TODO.md](TODO.md). For what each capability do
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-04
+
 ### Added
 
 - Copy button on the gear breakdown table: copies header and rows as tab-separated text, ready to paste into a spreadsheet.
@@ -20,6 +22,16 @@ For work that is still open, see [TODO.md](TODO.md). For what each capability do
 - Keyboard shortcuts overlay: header button or `?` lists undo/redo, graph zoom, crosshair and Escape.
 - Swap button in the comparison card exchanges the primary and comparison setups (tire, gearing, engine anchors, aero, running gear).
 - Target top speed field: sets the final drive that puts the tallest gear at the limiter on the chosen speed.
+
+### Changed
+
+- Capacitor 8.6.3 (core, Android, CLI) with the Android migration: SDK 36, minSdk 24, AGP 8.13.0, Gradle 8.14.3.
+- CI, CD and APK workflows run on Node 22; release-please action v5.
+
+### Fixed
+
+- APK workflow: `cap sync` works with TypeScript 7 (JSON Capacitor config), and branch names with slashes no longer break the APK file name.
+- release-please matches the existing `vX.Y.Z` tags.
 
 ## [1.0.0] - 2026-11-27
 
