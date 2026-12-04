@@ -34,7 +34,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: '20'
+          node-version: '22'
           cache: npm
 
       - name: Install dependencies
@@ -75,8 +75,9 @@ jobs:
           HAGURUMA_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           ./gradlew assembleRelease
+          REF="${{ inputs.tag || github.ref_name }}"
           mkdir -p ../apk-out
-          mv app/build/outputs/apk/release/app-release.apk "../apk-out/haguruma-${{ inputs.tag || github.ref_name }}.apk"
+          mv app/build/outputs/apk/release/app-release.apk "../apk-out/haguruma-${REF//\//-}.apk"
 
       - name: Verify APK signature
         if: env.HAS_SIGNING == 'true'
@@ -87,8 +88,9 @@ jobs:
         working-directory: android
         run: |
           ./gradlew assembleDebug
+          REF="${{ inputs.tag || github.ref_name }}"
           mkdir -p ../apk-out
-          mv app/build/outputs/apk/debug/app-debug.apk "../apk-out/haguruma-${{ inputs.tag || github.ref_name }}-debug.apk"
+          mv app/build/outputs/apk/debug/app-debug.apk "../apk-out/haguruma-${REF//\//-}-debug.apk"
 
       - name: Upload APK
         uses: actions/upload-artifact@v7
