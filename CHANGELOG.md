@@ -13,6 +13,14 @@ For work that is still open, see [TODO.md](TODO.md). For what each capability do
 
 ## [Unreleased]
 
+### Added
+
+- Copy button on the gear breakdown table: copies header and rows as tab-separated text, ready to paste into a spreadsheet.
+- CSV download of the gear breakdown table.
+- Keyboard shortcuts overlay: header button or `?` lists undo/redo, graph zoom, crosshair and Escape.
+- Swap button in the comparison card exchanges the primary and comparison setups (tire, gearing, engine anchors, aero, running gear).
+- Target top speed field: sets the final drive that puts the tallest gear at the limiter on the chosen speed.
+
 ## [1.0.0] - 2026-11-27
 
 Closes every open TODO item. Several of them were already in the tree before this

@@ -62,7 +62,7 @@ const copyShareUrl = async (refs: ElementRefs): Promise<void> => {
  * @param text URL to copy.
  * @return True when the copy succeeded.
  */
-const writeClipboard = async (text: string): Promise<boolean> => {
+export const writeClipboard = async (text: string): Promise<boolean> => {
 	try {
 		if (navigator.clipboard?.writeText) {
 			await navigator.clipboard.writeText(text);
