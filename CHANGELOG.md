@@ -11,6 +11,19 @@ Git tags record the released milestones: `v0.2.0`, `v0.3.0`, `v0.4.0`, `v0.5.0`,
 
 For work that is still open, see [TODO.md](TODO.md). For what each capability does, see [README.md](README.md) and [docs/](docs/README.md).
 
+## [1.1.0](https://github.com/camiu01/Haguruma/compare/v1.0.0...v1.1.0) (2026-12-04)
+
+
+### Features
+
+* add table copy/CSV, shortcuts overlay, setup swap and target-speed FD ([#24](https://github.com/camiu01/Haguruma/issues/24)) ([0132818](https://github.com/camiu01/Haguruma/commit/0132818b36d99078657dd95934e47ad2304c6838))
+
+
+### Bug Fixes
+
+* **android:** use a JSON Capacitor config so cap sync works with TypeScript 7 ([#19](https://github.com/camiu01/Haguruma/issues/19)) ([8bfb232](https://github.com/camiu01/Haguruma/commit/8bfb232ab03760d67b7711c52e5d0d6528cfc25c))
+* **release:** match the existing v1.0.0 tag (no component prefix) ([#27](https://github.com/camiu01/Haguruma/issues/27)) ([4317102](https://github.com/camiu01/Haguruma/commit/431710261266c237df4a4c13ace0b3d58727dac1))
+
 ## [Unreleased]
 
 ### Added
