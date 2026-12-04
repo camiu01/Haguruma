@@ -6,6 +6,7 @@
 			"package-name": "haguruma",
 			"changelog-path": "CHANGELOG.md",
 			"include-v-in-tag": true,
+			"include-component-in-tag": false,
 			"extra-files": [
 				{ "type": "generic", "path": "android/app/build.gradle" }
 			]
