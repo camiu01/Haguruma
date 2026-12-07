@@ -30,7 +30,7 @@
     "vitest": "5.1.2"
   },
   "dependencies": {
-    "@capacitor/android": "8.6.3",
+    "@capacitor/android": "9.0.0",
     "@capacitor/core": "8.6.3",
     "qrcode": "1.5.4"
   }
