@@ -11,14 +11,9 @@ Git tags record the released milestones: `v0.2.0`, `v0.3.0`, `v0.4.0`, `v0.5.0`,
 
 For work that is still open, see [TODO.md](TODO.md). For what each capability does, see [README.md](README.md) and [docs/](docs/README.md).
 
-## [1.2.0](https://github.com/camiu01/Haguruma/compare/v1.1.0...v1.2.0) (2026-12-22)
-
-
-### Features
-
-* add sensitivity card, road grip input and A vs B acceleration ([#34](https://github.com/camiu01/Haguruma/issues/34)) ([a0b4572](https://github.com/camiu01/Haguruma/commit/a0b45720c5922ae77a459dfbbb17e43849c78a4b))
-
 ## [Unreleased]
+
+## [1.2.0] - 2026-12-22
 
 ### Added
 
