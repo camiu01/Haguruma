@@ -5,6 +5,7 @@
 import { state } from './app-state';
 import { activeEngineCurve, compEngineCurve } from './engine-curve';
 import { effectiveCircumferenceM, parseTire } from '../math/tire-math';
+import { comparisonEfficiency } from '../../config/drivetrain-eff';
 import type { SimInput } from '../math/accel-math';
 import type { BrakingInput } from '../math/braking-simulation';
 import type { ForceProfileInput } from '../math/force-profile';
@@ -31,6 +32,27 @@ export const primarySimInput = (): SimInput => ({
 	dragCd: state.dragCd, frontalAreaM2: state.frontalAreaM2, rollingCrr: state.rollingCrr,
 	roadGradePercent: state.roadGradePercent,
 });
+
+/**
+ * @brief Resolve the comparison car's drivetrain efficiency from its layout.
+ * @return Efficiency as a fraction.
+ */
+export const compDrivetrainEff = (): number =>
+	comparisonEfficiency(state.runningGear.drivetrainLayout, state.compRunningGear.drivetrainLayout, state.drivetrainEff);
+
+/**
+ * @brief Build acceleration inputs for the comparison car.
+ * @brief Shift, limiter, rotating-mass and road settings are shared with the primary.
+ * @return Simulation inputs, null for an invalid tire.
+ */
+export const comparisonSimInput = (): SimInput | null => {
+	const tire = parseTire(state.compTire);
+	if (!tire) return null;
+	return { ...primarySimInput(), massKg: state.compMassKg, gears: state.compGears, fd: state.compFd,
+		circM: effectiveCircumferenceM(tire, state.rollingFactor), curve: compEngineCurve(),
+		drivetrainEff: compDrivetrainEff(), runningGear: state.compRunningGear,
+		dragCd: state.compCd, frontalAreaM2: state.compFrontalAreaM2 };
+};
 
 /**
  * @brief Build stopping-run inputs from the live primary chassis.
@@ -62,7 +84,7 @@ export const comparisonForceInput = (): ForceProfileInput | null => {
 	const tire = parseTire(state.compTire);
 	if (!tire) return null;
 	return { gears: state.compGears, fd: state.compFd, circM: effectiveCircumferenceM(tire, state.rollingFactor),
-		curve: compEngineCurve(), eff: state.drivetrainEff, mapped: state.dynamics.efficiencyMap,
+		curve: compEngineCurve(), eff: compDrivetrainEff(), mapped: state.dynamics.efficiencyMap,
 		runningGear: state.compRunningGear, massKg: state.compMassKg, cd: state.compCd,
 		areaM2: state.compFrontalAreaM2, crr: state.rollingCrr, grade: state.roadGradePercent };
 };

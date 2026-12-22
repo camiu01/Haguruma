@@ -6,7 +6,7 @@ import { state } from '../state/app-state';
 import type { AppState, TorqueCurvePoint } from '../models';
 import { parseCompGears } from '../compare/compare-utils';
 import { parseTire } from '../math/tire-math';
-import { defaultRunningGear } from '../state/app-state';
+import { defaultRunningGear, defaultState } from '../state/app-state';
 import { decodeCurvePoints, encodeCurvePoints } from './curve-share';
 import { decodeGripParams, encodeRunningGear, numParam } from './running-gear-share';
 import { decodeCompactHash, decodeCompactSetup, encodeCompactHash } from './share-compact';
@@ -353,6 +353,20 @@ export const applySharedState = (patch: Partial<AppState>): boolean => {
 		applySharedKey(key, patch[key]);
 	}
 	return true;
+};
+
+/**
+ * @brief Apply a decoded hash as a complete setup.
+ * @brief The codec omits the dyno curve and the dynamics settings at their
+ * @brief defaults, so a missing key means "default", never "keep the old value".
+ * @param patch Validated fields from the hash.
+ * @return True when the hash held at least one valid field.
+ */
+export const applyFullSetup = (patch: Partial<AppState>): boolean => {
+	if (Object.keys(patch).length === 0) {
+		return false;
+	}
+	return applySharedState({ torqueCurvePoints: null, dynamics: defaultState.dynamics, ...patch });
 };
 
 /**

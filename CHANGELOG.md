@@ -13,6 +13,19 @@ For work that is still open, see [TODO.md](TODO.md). For what each capability do
 
 ## [Unreleased]
 
+### Added
+
+- Setup sensitivity card in the Tools column: ranks how +5 % on gears, final drive, tire, mass and grip moves top speed, 0-100 km/h and the first upshift.
+- Road grip input (μ) for the primary and comparison setups, so dry and wet can be compared.
+- Acceleration A vs B in the comparison card: 0-100 km/h and 0-400 m (0-60 mph and 1/4 mile) for both cars with the difference.
+
+### Fixed
+
+- The comparison car uses the drivetrain efficiency of its own layout instead of the primary's (FWD vs AWD was skewed).
+- Undo and redo restore the dyno curve and the vehicle dynamics settings when the target step had them at their defaults.
+- Swapping setups no longer leaves the primary dyno curve on the incoming car.
+- Target top speed caps the final drive at 10, the limit of the inputs and share links.
+
 ## [1.1.0] - 2026-12-04
 
 ### Added
@@ -265,7 +278,7 @@ These bullets restate the milestone scope; where the working tree diverges from 
 - **Milestone items and their current state:** **0.7.0** — Drivetrain efficiency map. What ships is a **built-in normalized RPM/load loss map** (`EFFICIENCY_MAP` in `src/core/math/drivetrain-map.ts`, bilinear interpolation calibrated to the nominal efficiency, with a layout sensitivity factor), used by the shift and force paths when the Dynamics "Torque/load efficiency map" toggle is on; the toggle travels in the share URL as `d_efficiencyMap`. The strict CSV import for user-measured samples (`src/core/math/efficiency-map.ts`) and the IDW interpolation (`mappedEfficiency` in `powertrain-math.ts`) exist but have **no UI control wired to them**. The map is an engineering assumption, not manufacturer data.
 - **Milestone items and their current state:** **0.7.0** — Braking distance and deceleration overlay: responsive 100–0 and 200–0 km/h stopping profiles with speed and deceleration axes, road mu, load transfer, aero drag, an ABS choice and accessible distance and time equivalents.
 - **Milestone items and their current state:** **0.7.0** — Accel solver benchmark suite: a Vitest bench over the `accel-math.ts` Euler loop, with `npm run bench` adding an isolated warmed-mean timing assertion.
-- **Milestone items and their current state:** **0.9.0** — Setup sensitivity analyzer: the math exists (`src/core/math/setup-sensitivity.ts`, signed ±5 % perturbations of gear ratios, final drive, tire, mass and grip, ranked by largest relative change, covered by `tests/setup-sensitivity.test.ts`), but **no UI panel plots it yet**.
+- **Milestone items and their current state:** **0.9.0** — Setup sensitivity analyzer: the math exists (`src/core/math/setup-sensitivity.ts`, signed ±5 % perturbations of gear ratios, final drive, tire, mass and grip, ranked by largest relative change, covered by `tests/setup-sensitivity.test.ts`), with no UI panel in that release (added later, see Unreleased).
 - **Milestone items and their current state:** **0.9.0** — Preset data-quality lint: `src/config/catalog-quality.ts` plausibility rules with raw-file coverage in `tests/catalog-quality.test.ts`, which runs in the CI test job.
 - **Milestone items and their current state:** **0.9.0** — Diagnostic matrix completeness test: `tests/setup-matrix.test.ts` asserts every phase × issue combination carries ranked fixes and localized copy.
 

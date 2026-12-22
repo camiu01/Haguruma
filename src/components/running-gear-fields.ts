@@ -27,6 +27,7 @@ export const NUM_FIELDS: NumField[] = [
 	{ suffix: 'track', labelKey: 'running.track', min: 1300, max: 1800, scale: 1, step: '5', unit: 'mm', get: (rg) => rg.trackWidthMm, set: (rg, v) => { rg.trackWidthMm = v; } },
 	{ suffix: 'spring-f', labelKey: 'running.springF', min: 10, max: 120, scale: 1, step: '1', unit: 'N/mm', get: (rg) => rg.springRateFrontNmm, set: (rg, v) => { rg.springRateFrontNmm = v; } },
 	{ suffix: 'spring-r', labelKey: 'running.springR', min: 10, max: 120, scale: 1, step: '1', unit: 'N/mm', get: (rg) => rg.springRateRearNmm, set: (rg, v) => { rg.springRateRearNmm = v; } },
+	{ suffix: 'mu', labelKey: 'running.mu', min: 0.5, max: 1.6, scale: 1, step: '0.05', unit: 'μ', get: (rg) => rg.roadFrictionCoefficient, set: (rg, v) => { rg.roadFrictionCoefficient = v; } },
 	{ suffix: 'lift', labelKey: 'running.lift', min: 0, max: 4, scale: 1, step: '0.05', unit: 'CL', get: (rg) => rg.liftCoefficient ?? 0.15, set: (rg, v) => { rg.liftCoefficient = v; } },
 	{ suffix: 'lift-area', labelKey: 'running.liftArea', min: 0.5, max: 5, scale: 1, step: '0.05', unit: 'm²', get: (rg) => rg.liftReferenceAreaM2 ?? 2, set: (rg, v) => { rg.liftReferenceAreaM2 = v; } },
 	{ suffix: 'lift-share', labelKey: 'running.liftShare', min: 20, max: 80, scale: 0.01, step: '1', unit: '%', get: (rg) => Math.round((rg.downforceFrontShare ?? rg.frontWeightDistribution) * 100), set: (rg, v) => { rg.downforceFrontShare = v; } },

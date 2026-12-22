@@ -54,12 +54,14 @@ src/
     setup-controls.ts             # Touch-first tire pills, FD/rev steppers, aero readout (prefix-parameterized A/B)
     header-bar.ts                 # Top bar unit/level chip sync
     pyrometer-tool.ts             # 3-zone pyrometer calculator card
+    compare-accel.ts              # A vs B 0-100 / 400 m readout in the comparison card
     compare-table.ts              # Secondary comparison rows + tire-delta caption + shift-delta panel
     running-gear-block.ts         # Shared primary/secondary running-gear builder, binder and sync (prefix-parameterized)
     preset-search.ts              # Searchable preset combobox (grouped dropdown)
     custom-car.ts                 # Save/load/export/import custom presets
     setup-guide.ts                # Setup shell injection + card assembly
     cruise-card.ts                # Tools card: cruise accordion + render only
+    sensitivity-tool.ts           # Tools card: ranked +5% setup sensitivity table
     tire-size-tool.ts             # Tools card: stock vs plus-size comparator (own accordion + verdict pill)
     fitment-tool.ts               # Tools card: rim-channel calculator + balloon-to-stretch verdict
     telemetry-tool.ts             # Tools card: telemetry gear recovery + inverse dyno
@@ -196,7 +198,7 @@ Layer switches live in `state.graphLayers` (`core/models.ts`). The four `[data-g
 - Drawer nav scrolls the page to its section and closes: `data-view='primaryCar' | 'secondaryCar' | 'engine' | 'setup' | 'pyrometer' | 'presets'` plus the `#btn-my-cars` modal trigger.
 - `mobile-drawer-events.ts` maps each view to a selector (`primaryCar → [data-accordion="primary"]`, `secondaryCar → compare`, `engine → engine`, `setup → #setup-guide-mount`, `tools → #cruise-mount`, `pyrometer → #pyrometer-mount`, `presets → #preset-anchor`); `openAccordionTree()` auto-opens collapsed ancestors.
 - Drawer display switches (`drawer-fine-grid`, `drawer-snap-hud`) toggle `state.graphLayers` and repaint; `drawer-display-events.ts` also owns the drawer export pipeline and footer close. `syncDrawerDisplay()` re-aligns the checkboxes on every render.
-- The tools live in the left sidebar (`xl:col-span-4`) as stacked mount points (`#cruise-mount`, `#tire-size-mount`, `#fitment-mount`, `#telemetry-mount`, `#gearlab-mount`, `#session-mount`, `#spec-mount`, `#backup-mount`, `#pyrometer-mount`, `#setup-guide-mount`) after the secondary-compare card; each tool card is self-contained (`inject*Shell()` builds its own `card` chrome and its own accordion header). No tool creates another tool's mount. The right column (`xl:col-span-8`) holds only the graph and the gear-breakdown table.
+- The tools live in the left sidebar (`xl:col-span-4`) as stacked mount points (`#cruise-mount`, `#sensitivity-mount`, `#tire-size-mount`, `#fitment-mount`, `#telemetry-mount`, `#gearlab-mount`, `#session-mount`, `#spec-mount`, `#backup-mount`, `#pyrometer-mount`, `#setup-guide-mount`) after the secondary-compare card; each tool card is self-contained (`inject*Shell()` builds its own `card` chrome and its own accordion header). No tool creates another tool's mount. The right column (`xl:col-span-8`) holds only the graph and the gear-breakdown table.
 - Setup controls are built by one prefix-parameterized module: `setup-controls.ts: injectSetupBaseBlock(host, prefix)` + `injectAeroReadout(host, prefix)` render the pills/steppers into `#setup-controls-mount` and `#comp-setup-controls-mount`; `syncSetupControls()` repaints both. Roots carry `data-setup-prefix='primary' | 'compare'` (the compare variant is styled amber in `telemetry.css`).
 - Primary setup rows that also exist as static markup stay authoritative: `running-gear-block.ts` marks `tire` and `weight` as `EXTERNAL_SUFFIXES` so the injected grid skips them while binding/sync still resolve those ids.
 

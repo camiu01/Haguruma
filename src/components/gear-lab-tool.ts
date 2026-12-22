@@ -233,9 +233,6 @@ const buildGpxRow = (): HTMLElement => {
 	return row;
 };
 
-/** Last GPX summary feeding the seed button. */
-let lastGpx: TrackSummary | null = null;
-
 /**
  * @brief Build one mono readout row (label left, value right).
  * @param label Text for the dimmed label.
@@ -367,7 +364,6 @@ const importGpx = async (): Promise<void> => {
 	try {
 		const points = parseGpx(await readFileText(file));
 		const summary = points ? summarizeTrack(points) : null;
-		lastGpx = summary;
 		out.replaceChildren();
 		if (!summary) {
 			throw new Error('unusable gpx');
@@ -379,7 +375,6 @@ const importGpx = async (): Promise<void> => {
 			seed.onclick = (): void => seedFromGpx(summary);
 		}
 	} catch {
-		lastGpx = null;
 		seed?.classList.add('hidden');
 		out.replaceChildren();
 		const bad = document.createElement('div');

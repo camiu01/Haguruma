@@ -11,6 +11,9 @@ import { autoFitMaxSpeed, finalDriveForSpeed } from '../../core/math/speed-math'
 import type { ElementRefs } from '../dom/element-refs';
 import { renderGraph } from '../graph/graph-renderer';
 
+/** Highest final drive the inputs and the share codec accept. */
+const FD_MAX = 10;
+
 /**
  * Bind primary setup inputs.
  * @brief Forward numeric changes to state.
@@ -53,7 +56,7 @@ export const bindPrimaryEvents = (refs: ElementRefs, render: () => void): void =
 	document.getElementById('btn-fd-for-speed')?.addEventListener('click', () => {
 		const circM = effectiveCircumferenceM(parseTire(state.primaryTire), state.rollingFactor);
 		const target = parseFloat((document.getElementById('target-top-speed') as HTMLInputElement).value);
-		const fd = Math.round(finalDriveForSpeed(target, state.gears, circM, state.primaryRedline, state.unit) * 100) / 100;
+		const fd = Math.min(FD_MAX, Math.round(finalDriveForSpeed(target, state.gears, circM, state.primaryRedline, state.unit) * 100) / 100);
 		if (!(fd > 1)) {
 			return;
 		}

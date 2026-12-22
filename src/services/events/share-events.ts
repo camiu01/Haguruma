@@ -3,7 +3,7 @@
  * @brief Shareable URL handling with clipboard copy.
  */
 import { state } from '../../core/state/app-state';
-import { applySharedState, buildShareUrl, decodeState, syncUrlHash } from '../../core/share/share-utils';
+import { applyFullSetup, buildShareUrl, decodeState, syncUrlHash } from '../../core/share/share-utils';
 import { formatCompGears } from '../../core/compare/compare-utils';
 import { t } from '../../core/i18n/language';
 import type { ElementRefs } from '../dom/element-refs';
@@ -111,7 +111,7 @@ export const restoreFromUrl = (refs: ElementRefs, render: () => void): void => {
 
 /**
  * @brief Apply an encoded setup hash to state and realign every input.
- * @brief Shared by the URL restore and the undo/redo history.
+ * @brief Shared by the URL restore, the undo/redo history and the setup swap.
  * @param refs Cached DOM handles.
  * @param render Full refresh callback.
  * @param hash Encoded setup, with or without leading #.
@@ -119,7 +119,7 @@ export const restoreFromUrl = (refs: ElementRefs, render: () => void): void => {
  */
 export const applyHashState = (refs: ElementRefs, render: () => void, hash: string): boolean => {
 	const patch = decodeState(hash);
-	if (!applySharedState(patch)) {
+	if (!applyFullSetup(patch)) {
 		return false;
 	}
 	syncPrimaryInputs(refs);

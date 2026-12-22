@@ -2,6 +2,7 @@
  * @file setup-swap.ts
  * @brief Swap the primary and comparison setups (paired fields only).
  */
+import { comparisonEfficiency } from '../../config/drivetrain-eff';
 import type { AppState } from '../models';
 
 /** Primary field and its comparison mirror. */
@@ -22,6 +23,8 @@ const PAIRS = [
 
 /**
  * @brief Return a copy of the state with primary and comparison exchanged.
+ * @brief The dyno curve has no comparison mirror, so it is dropped: keeping it
+ * @brief would drive the incoming car with the outgoing car's engine.
  * @param source Current state (not mutated).
  * @return New state with every paired field swapped.
  */
@@ -33,5 +36,8 @@ export const swapSetups = (source: AppState): AppState => {
 		out[a] = src[b];
 		out[b] = src[a];
 	}
+	next.torqueCurvePoints = null;
+	next.drivetrainEff = comparisonEfficiency(
+		source.runningGear.drivetrainLayout, source.compRunningGear.drivetrainLayout, source.drivetrainEff);
 	return next;
 };
