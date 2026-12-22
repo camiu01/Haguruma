@@ -13,6 +13,8 @@ For work that is still open, see [TODO.md](TODO.md). For what each capability do
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-22
+
 ### Added
 
 - Setup sensitivity card in the Tools column: ranks how +5 % on gears, final drive, tire, mass and grip moves top speed, 0-100 km/h and the first upshift.
