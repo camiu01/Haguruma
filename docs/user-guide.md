@@ -118,7 +118,7 @@ The header checkbox turns the road-load estimate on and off; when off, the field
 
 Two live readouts sit at the bottom: `Downforce @ 200 km/h` and `Coast lock-up` — the lowest lock-up speed across gears, shown with the gear it locks in (the first speed where closed-throttle engine braking exceeds the coast-lock grip of the driven axle).
 
-**Road friction has no input in the UI.** `roadFrictionCoefficient` comes from the loaded preset or a share link and is then multiplied by the selected tire compound's grip gain.
+`Road grip` (0.5–1.6 μ, about 1.1 dry and 0.7 wet) is multiplied by the selected tire compound's grip gain. Presets and share links set it too. Each setup has its own value, so copying a car into the comparison and lowering only its grip shows dry against wet.
 
 ---
 
@@ -128,7 +128,7 @@ Tick `Enable Secondary Comparison` to show a second vehicle as dotted curves; un
 
 The card mirrors the primary one: `Secondary Tire`, `Secondary Final Drive`, `Secondary Gears (comma separated)` (per-gear cells), `Secondary Redline RPM`, plus its own `Road Load (Secondary Physics)`, `Engine Curve` and `Running Gear (Secondary)` accordions with the same fields. `Start from primary setup` copies tire, final drive, gears, redline, mass, Cd, area, power, anchors and running gear into the secondary slot; `Load preset into compare...` loads a catalog or saved car there instead. `Δ vs primary` reports the tire circumference difference (`Circ: <n>mm (+x.x%)`); `Shift deltas Δn / Δv` lists per-gear shift-point differences. Invalid gears show `Check secondary gears (e.g. 3.58, 2.05, 1.38).` and are not applied.
 
-The comparison also draws its own redline marker, its own dashed aero-wall label and its own grip curve. The KPI strip's acceleration cells stay primary-only.
+The comparison also draws its own redline marker, its own dashed aero-wall label and its own grip curve. The KPI strip's acceleration cells stay primary-only; `Acceleration A vs B` in the comparison card shows both cars' 0–100 km/h and 0–400 m (0–60 mph and 1/4 mile in mph) with the B − A difference. Shift time, limiter, rotating mass and road settings are shared. The comparison uses the primary drivetrain efficiency when both layouts match, otherwise the default of its own layout.
 
 ---
 
@@ -228,6 +228,8 @@ The `Tools` card holds cruise and tire-size accordions followed by one collapsib
 **`Tire size check`** — `Stock size` vs `New size` (both track the primary and secondary tires). Shows diameter, sidewall and circumference in millimetres, a size bar, a verdict pill (`Good match` at |Δ| ≤ 1.5 %, `Near limit (±3%)` up to 3 %, `Out of range` beyond), the speedometer error at 50 / 100 / 130 as `indicated→actual`, and `Gearing change` with `shorter` or `longer`. Invalid input shows `Invalid tire format`.
 
 **`Wheel channel & fitment`** — tire size plus rim channel. Shows the ideal channel, the accepted rim window, the tire window for the entered rim, the rim/tire ratio, and a balloon-to-stretch verdict pill with advice. Invalid input shows `Invalid tire or rim`.
+
+**`Setup sensitivity`** — raises all gears, final drive, tire circumference, mass and road grip by 5 %, one at a time, and ranks them by effect on top speed, 0–100 km/h and the 1→2 upshift RPM. `—` means the setup never reaches 100 km/h.
 
 **`Telemetry gear check`** — paste telemetry CSV rows (rpm + speed columns, optional time column) and a speed trace (`time,speed` rows) with the pull gear. Reports each recovered gear (ratio, sample count, slip share, amber above 5 %) and the inverse-dyno torque points; `Copy dyno CSV` puts an `rpm,torque_Nm` CSV on the clipboard for the engine import. Unusable input shows `No usable rpm/speed rows.`
 
@@ -339,6 +341,6 @@ The model is deliberately quasi-static and low-order. [`../MATH.md`](../MATH.md)
 - **Driveline** shifts are a torque cut over a fixed engagement window; the only slip models are the launch hold and the unmatched-downshift spin-up in the lap sequence.
 - **Road** grade is constant; there is no curvature, banking or surface change over distance.
 
-Practical consequences: treat the app as a comparison tool. Comparing two setups through the same model is meaningful; reading an absolute number as a prediction is not. The pyrometer is heuristic guidance, not a calibrated track result. The sensitivity math (`setup-sensitivity.ts`) has no UI panel — it is covered by tests, not by a tool. GPS results are indicative and depend on phone hardware.
+Practical consequences: treat the app as a comparison tool. Comparing two setups through the same model is meaningful; reading an absolute number as a prediction is not. The pyrometer is heuristic guidance, not a calibrated track result. The sensitivity card is a local estimate around the current setup, not a global analysis. GPS results are indicative and depend on phone hardware.
 
 If something does not behave as this guide describes, see [`./troubleshooting.md`](./troubleshooting.md). If a number looks wrong, check the input ranges in [`../MATH.md`](../MATH.md) §18 and the format rules in [`./data-formats.md`](./data-formats.md) first.

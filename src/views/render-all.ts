@@ -6,6 +6,8 @@ import type { ElementRefs } from '../services/dom/element-refs';
 import { renderGraph } from '../services/graph/graph-renderer';
 import { renderTable } from '../components/gear-table';
 import { renderCruise } from '../components/cruise-card';
+import { renderCompareAccel } from '../components/compare-accel';
+import { renderSensitivity } from '../components/sensitivity-tool';
 import { updateTireSize } from '../components/tire-size-tool';
 import { updateFitment } from '../components/fitment-tool';
 import { updateTelemetry } from '../components/telemetry-tool';
@@ -40,6 +42,8 @@ export const renderAll = (refs: ElementRefs): void => {
 	renderGraph(refs);
 	renderTable(refs);
 	renderCruise(refs);
+	renderCompareAccel();
+	renderSensitivity();
 	updateTireSize();
 	updateFitment();
 	updateTelemetry();

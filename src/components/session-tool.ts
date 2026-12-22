@@ -6,7 +6,6 @@
  * @brief MoTeC/AiM tooling and hosts the keep-screen-awake toggle.
  */
 import { t } from '../core/i18n/language';
-import { state } from '../core/state/app-state';
 import { primaryCircM, primarySimInput } from '../core/state/dynamics-input';
 import { simulateAcceleration } from '../core/math/accel-math';
 import { splitsFromSpeedSeries, type PhoneSplits, type SpeedTraceSample } from '../core/math/timer-math';

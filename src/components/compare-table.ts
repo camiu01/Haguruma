@@ -3,6 +3,7 @@
  * @brief Secondary comparison table rows, deltas and tire delta caption.
  */
 import { state } from '../core/state/app-state';
+import { compDrivetrainEff } from '../core/state/dynamics-input';
 import { effectiveCircumferenceM, parseTire } from '../core/math/tire-math';
 import { fromDisplaySpeed } from '../core/math/speed-math';
 import { availableWheelKw, roadLoadPowerKw } from '../core/math/aero-math';
@@ -194,7 +195,7 @@ const describeCompRoadLoad = (top: number): string => {
 		state.roadGradePercent,
 	);
 	const base = formatPower(kw, state.powerUnit);
-	const available = availableWheelKw(state.compPowerKw, state.drivetrainEff);
+	const available = availableWheelKw(state.compPowerKw, compDrivetrainEff());
 	return kw > available ? `${base} ${t('table.dragLimited')}` : base;
 };
 

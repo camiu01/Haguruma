@@ -8,6 +8,7 @@
  */
 import { state, defaultRunningGear } from '../../core/state/app-state';
 import { effectiveCircumferenceM, parseTire } from '../../core/math/tire-math';
+import { compDrivetrainEff } from '../../core/state/dynamics-input';
 import { availableWheelKw, dragLimitedSpeedKmh } from '../../core/math/aero-math';
 import { rpmFromKmh, toDisplaySpeed } from '../../core/math/speed-math';
 import { dynamicRadiusM, tractiveForceAt } from '../../core/math/traction-math';
@@ -70,7 +71,7 @@ export interface SceneData {
  * @brief Resolve a drag-limited speed for one power/aero slot.
  * @param frame Plot geometry and limits.
  * @param unit Active display unit.
- * @param powerKw Crank power in kilowatts for that slot.
+ * @param wheelKw Available wheel power in kilowatts for that slot.
  * @param massKg Vehicle mass in kilograms.
  * @param cd Drag coefficient.
  * @param area Frontal area in square metres.
@@ -79,7 +80,7 @@ export interface SceneData {
 const wallDisplay = (
 	frame: PlotFrame,
 	unit: SpeedUnit,
-	powerKw: number,
+	wheelKw: number,
 	massKg: number,
 	cd: number,
 	area: number,
@@ -88,7 +89,7 @@ const wallDisplay = (
 		return null;
 	}
 	const kmh = dragLimitedSpeedKmh(
-		availableWheelKw(powerKw, state.drivetrainEff),
+		wheelKw,
 		massKg,
 		cd,
 		area,
@@ -115,8 +116,8 @@ const resolveWalls = (
 		return { primary: null, compare: null };
 	}
 	return {
-		primary: wallDisplay(frame, unit, state.enginePowerKw, state.vehicleMassKg, state.dragCd, state.frontalAreaM2),
-		compare: wallDisplay(frame, unit, state.compPowerKw, state.compMassKg, state.compCd, state.compFrontalAreaM2),
+		primary: wallDisplay(frame, unit, availableWheelKw(state.enginePowerKw, state.drivetrainEff), state.vehicleMassKg, state.dragCd, state.frontalAreaM2),
+		compare: wallDisplay(frame, unit, availableWheelKw(state.compPowerKw, compDrivetrainEff()), state.compMassKg, state.compCd, state.compFrontalAreaM2),
 	};
 };
 

@@ -170,6 +170,8 @@ Open items carry their planned milestone in parentheses; completed items keep th
 - [x] Setup split and rename: wizard card retitled Setup/Assetto, feel/procedure handbook moved to a separate `data-accordion="handbook"` card with `nav.handbook` entry `#setup` `#ux`
 - [x] Merged Assetto card: wizard and handbook accordions under one `merged-card` with h2 title, like Vehicle Setup `#setup` `#ux`
 - [x] 3-zone pyrometer calculator: inner/middle/outer tread temperatures with camber and hot-pressure advisories (0.05 bar steps, 0.30 bar and 1.0 bar clamps), spread readouts and a cold/optimal/hot working-window verdict `#setup` `#ux`
+- [x] Road grip input and A vs B acceleration readout in the comparison card (`compare-accel.ts`) #setup
+- [x] Setup sensitivity card: ranked +5 % table over `setup-sensitivity.ts` (`sensitivity-tool.ts`) #setup
 - [x] Diagnostic matrix completeness test: assert every phase x issue combination has ranked fixes with EN/IT copy `#setup` `#tests` — shipped in 0.9.0 (`catalog-quality.ts` / `setup-matrix.test.ts`), see CHANGELOG
 - [x] Add `CornerPhase` (`entry` | `mid` | `exit`) + `HandlingIssue` (`understeer` | `oversteer` | `transfer` | `bottoming`) types in `src/core/setup/setup-matrix.ts` #setup
 - [x] Cover all 12 phase x issue combinations in `SETUP_MATRIX`, each with 2-4 ranked `SetupFix` entries (`rank`, `severity`, action + trade-off) #setup

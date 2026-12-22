@@ -24,6 +24,7 @@ import { applyUnitLabels, syncPowerUnitToggle, syncUnitToggle } from './services
 import { renderGearsList, renderCompareGearsList } from './components/gear-list';
 import { injectSetupGuideShell } from './components/setup-guide';
 import { injectCruiseShell, renderCruise } from './components/cruise-card';
+import { injectSensitivityShell } from './components/sensitivity-tool';
 import { injectTireSizeShell } from './components/tire-size-tool';
 import { injectFitmentShell } from './components/fitment-tool';
 import { injectTelemetryShell } from './components/telemetry-tool';
@@ -54,6 +55,7 @@ const bootstrap = (): void => {
 	injectMetricFields();
 	injectSetupGuideShell(requireMount('setup-guide-mount'));
 	injectCruiseShell(requireMount('cruise-mount'));
+	injectSensitivityShell(requireMount('sensitivity-mount'));
 	injectTireSizeShell(requireMount('tire-size-mount'));
 	injectFitmentShell(requireMount('fitment-mount'));
 	injectTelemetryShell(requireMount('telemetry-mount'));

@@ -16,6 +16,12 @@ describe('swapSetups', () => {
 		expect(base.primaryFd).toBe(3.9);
 		expect(swapSetups(swapped)).toEqual(base);
 	});
+
+	it('drops the dyno curve instead of giving it to the other car', () => {
+		const base = { ...structuredClone(defaultState), torqueCurvePoints: [{ rpm: 1000, torqueNm: 90 }, { rpm: 6000, torqueNm: 200 }] };
+		expect(swapSetups(base).torqueCurvePoints).toBeNull();
+		expect(base.torqueCurvePoints).toHaveLength(2);
+	});
 });
 
 describe('finalDriveForSpeed', () => {

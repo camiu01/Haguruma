@@ -22,3 +22,16 @@ export const efficiencyForLayout = (layout: DrivetrainLayout): number => {
 	const v = DEFAULT_DRIVETRAIN_EFF[layout];
 	return Number.isFinite(v) && v > 0 ? v : DEFAULT_DRIVETRAIN_EFF.RWD;
 };
+
+/**
+ * @brief Resolve the comparison car's efficiency, which has no input of its own.
+ * @brief The same layout shares the primary value (custom ones included), a
+ * @brief different layout uses its own default.
+ * @param primary Primary layout.
+ * @param compare Comparison layout.
+ * @param primaryEff Active primary efficiency.
+ * @return Efficiency for the comparison drivetrain.
+ */
+export const comparisonEfficiency = (primary: DrivetrainLayout, compare: DrivetrainLayout, primaryEff: number): number => {
+	return primary === compare ? primaryEff : efficiencyForLayout(compare);
+};
